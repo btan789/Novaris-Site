@@ -6,9 +6,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Caveat;
-  src: url("assets/Caveat-Bold-latin.woff2") format("woff2");
-  font-weight: 700;
+  font-family: Allison;
+  src: url("assets/Allison-Regular-latin.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -612,6 +611,8 @@ nav:has(> a:is(:hover, :focus-visible)) > .nav-indicator,
 }
 .team-heading p { color: var(--muted); }
 .team-roster {
+  --active-fill-middle: #320d19;
+  --active-fill: linear-gradient(150deg, #350d1b, #250a13 60%, #19070e);
   --lineup-inset: clamp(.375rem, 1.2vw, 1rem);
   --lineup-gap: clamp(.2rem, 1.1vw, 1.25rem);
   --expanded-member-grow: 2.4;
@@ -693,7 +694,10 @@ nav:has(> a:is(:hover, :focus-visible)) > .nav-indicator,
   transition-timing-function: var(--highlight-glide-easing);
 }
 .member-name { font-size: clamp(.875rem, 1.6vw, 1.4rem); font-weight: 600; line-height: 1.18; letter-spacing: 0; }
-.member-first-name { font: 700 1.4em/1 Caveat, "Segoe Print", cursive; }
+.member-first-name {
+  color: var(--red);
+  font: 400 1.6em/1 Allison, "Segoe Script", cursive;
+}
 .member-role { font-size: .875rem; color: #ffe0e6; line-height: 1.35; }
 .member-intro {
   max-width: 34ch;
