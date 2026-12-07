@@ -34,9 +34,22 @@
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
+.page-loader-retry,
+.page-loader-slow,
+.page-loader-error { display: none; }
+:is(.is-site-load-slow, .is-site-load-failed) .page-loader-retry {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  padding-inline: 1rem;
+  text-align: center;
+}
+.is-site-load-slow .page-loader-slow,
+.is-site-load-failed .page-loader-error { display: block; }
+.is-site-load-failed .page-loader-percent { display: none; }
 .is-site-loading { overflow: hidden; }
 .is-site-loading:not(.is-site-revealing) #top > .starfield { display: none; }
-.is-site-loading:not(.is-site-revealing) #top > :is(.skip, header, main, footer) {
+.is-site-loading:not(.is-site-revealing) body > :is(.skip, header, main, footer) {
   visibility: hidden;
 }
 .is-site-loading:not(.is-site-revealing) :is(

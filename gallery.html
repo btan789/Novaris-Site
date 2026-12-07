@@ -19,14 +19,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="max-image-preview:large">
   <title>2026 STEM Racing World Finals &amp; Nationals Photos | Novaris</title>
+  <script>document.documentElement.classList.add("is-site-loading");</script>
   <link rel="icon" href="assets/novaris.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/novaris-logo-512.png">
   <link rel="stylesheet" href="site.css?v=team-focus">
-  <link rel="stylesheet" href="page-loader.css">
+  <link rel="stylesheet" href="page-loader.css?v=opening-assets">
   <link rel="stylesheet" href="gallery.css?v=seo-fixes-2">
   <script src="starfield.js?v=page-loader" defer></script>
-  <script src="gallery.js?v=viewer-alt" type="module"></script>
-  <noscript><style>.photo-grid img[data-opening-preview] { display: none; }</style></noscript>
+  <script src="gallery-viewer.js" type="module" onerror="document.documentElement.classList.add('is-site-load-failed')"></script>
   <!-- Structured data: tells search engines who the team is. Keep it in step with the visible page text. -->
   <script type="application/ld+json">
   {
@@ -335,6 +335,11 @@
         <image href="assets/novaris-mark.svg" width="130.29" height="130.29"/>
       </svg>
       <p class="page-loader-percent" role="progressbar" aria-label="Loading gallery previews" aria-valuenow="0">0%</p>
+      <div class="page-loader-retry">
+        <p class="page-loader-slow" role="status">Still loading…</p>
+        <p class="page-loader-error" role="status">This page couldn’t finish loading.</p>
+        <button class="footer-link glass pill" type="button" onclick="location.reload()">Try again</button>
+      </div>
     </div>
   </div>
   <a class="skip" href="#photos">Skip to photos</a>
@@ -363,14 +368,16 @@
     <div id="gallery-grid" class="photo-grid">
       <!-- World Finals, newest first. Undated trophy and racing photos are grouped by scene. -->
       <a class="wide" href="assets/gallery/garage-team.webp" data-category="world-finals-2026">
-        <img data-opening-preview="assets/gallery/garage-team-thumb.webp 960w, assets/gallery/garage-team-preview.webp 1600w"
+        <img src="assets/gallery/garage-team-preview.webp"
+          srcset="assets/gallery/garage-team-thumb.webp 960w, assets/gallery/garage-team-preview.webp 1600w"
+          sizes="(max-width: 620px) 90vw, min(67vw, 79.5rem)"
           width="1600" height="834" alt="Novaris outside the Mercedes garage with a team shirt, model cars and a trophy." decoding="async">
-        <noscript><img src="assets/gallery/garage-team-thumb.webp" width="960" height="501" alt="Novaris outside the Mercedes garage with a team shirt, model cars and a trophy."></noscript>
       </a>
       <a class="portrait mobile-wide" href="assets/gallery/pit-lane.webp" data-category="world-finals-2026">
-        <img data-opening-preview="assets/gallery/pit-lane-thumb.webp 637w, assets/gallery/pit-lane-preview.webp 961w"
+        <img src="assets/gallery/pit-lane-preview.webp"
+          srcset="assets/gallery/pit-lane-thumb.webp 637w, assets/gallery/pit-lane-preview.webp 961w"
+          sizes="(max-width: 620px) 90vw, min(23vw, 26.5rem)"
           width="961" height="1282" alt="The Novaris car and trophy on the garage floor beside a full-size race car." decoding="async">
-        <noscript><img src="assets/gallery/pit-lane-thumb.webp" width="637" height="850" alt="The Novaris car and trophy on the garage floor beside a full-size race car."></noscript>
       </a>
       <a href="assets/gallery/mercedes-selfie.webp" data-category="world-finals-2026">
         <img src="assets/gallery/mercedes-selfie-preview.webp"

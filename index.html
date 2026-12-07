@@ -19,24 +19,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="max-image-preview:large">
   <title>Novaris STEM Racing | 2026 World Finals Fastest Car, Melbourne</title>
-  <script>
-    document.documentElement.classList.add("is-site-loading");
-    // Safety net: never keep the page covered for long if the loader script fails.
-    const siteLoadingTimeout = setTimeout(() => {
-      if (!document.querySelector(".page-loader")?.hidden) return;
-      document.dispatchEvent(new Event("site:ready"));
-    }, 5000);
-    document.addEventListener("site:ready", () => {
-      clearTimeout(siteLoadingTimeout);
-      document.documentElement.classList.remove("is-site-loading", "is-site-revealing");
-    }, { once: true });
-  </script>
+  <script>document.documentElement.classList.add("is-site-loading");</script>
   <link rel="icon" href="assets/novaris.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/novaris-logo-512.png">
   <link rel="preload" href="assets/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/novaris.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=team-focus">
-  <link rel="stylesheet" href="page-loader.css">
+  <link rel="stylesheet" href="page-loader.css?v=opening-assets">
   <link rel="stylesheet" href="finish-line.css?v=footer-address">
   <link rel="stylesheet" href="partner-orbits.css?v=tier-colours">
   <script src="starfield.js?v=page-loader" defer></script>
@@ -45,7 +34,7 @@
   <script src="team.js?v=profile-alt" defer></script>
   <script src="achievements.js?v=photo-glide" type="module"></script>
   <script type="module" src="partner-orbits.js?v=tier-colours"></script>
-  <script type="module" src="home-loader.js?v=quicker-reveal"></script>
+  <script type="module" src="home-opening.js" onerror="document.documentElement.classList.add('is-site-load-failed')"></script>
   <!-- Structured data: tells search engines who the team is. Keep it in step with the visible page text. -->
   <script type="application/ld+json">
   {
@@ -237,6 +226,11 @@
         <image href="assets/novaris-mark.svg" width="130.29" height="130.29"/>
       </svg>
       <p class="page-loader-percent" role="progressbar" aria-label="Loading Novaris" aria-valuenow="0">0%</p>
+        <div class="page-loader-retry">
+          <p class="page-loader-slow" role="status">Still loading…</p>
+          <p class="page-loader-error" role="status">This page couldn’t finish loading.</p>
+          <button class="footer-link glass pill" type="button" onclick="location.reload()">Try again</button>
+        </div>
     </div>
   </div>
   <a class="skip" href="#cars">Skip to competition cars</a>
