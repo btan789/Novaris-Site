@@ -6,6 +6,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: Caveat;
+  src: url("assets/Caveat-Bold-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
   font-family: Novaris;
   src: url("assets/novaris.woff2") format("woff2");
   font-display: swap;
@@ -672,18 +678,6 @@ nav:has(> a:is(:hover, :focus-visible)) > .nav-indicator,
   transform: scale(calc(1 + .06 * var(--member-highlight)));
   transition-property: transform;
 }
-.member-trigger[data-member="bowen"] {
-  --member-signature-height: clamp(1.9rem, 3.5vw, 2.9rem);
-}
-.member-signature {
-  display: block;
-  width: min(100%, 10rem);
-  height: var(--member-signature-height, clamp(1.5rem, 5vw, 3rem));
-  margin-top: .25rem;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  pointer-events: none;
-}
 .member-preview {
   position: absolute;
   inset: auto .18rem 0;
@@ -699,6 +693,7 @@ nav:has(> a:is(:hover, :focus-visible)) > .nav-indicator,
   transition-timing-function: var(--highlight-glide-easing);
 }
 .member-name { font-size: clamp(.875rem, 1.6vw, 1.4rem); font-weight: 600; line-height: 1.18; letter-spacing: 0; }
+.member-first-name { font: 700 1.4em/1 Caveat, "Segoe Print", cursive; }
 .member-role { font-size: .875rem; color: #ffe0e6; line-height: 1.35; }
 .member-intro {
   max-width: 34ch;
@@ -745,33 +740,7 @@ nav:has(> a:is(:hover, :focus-visible)) > .nav-indicator,
   .member, .member-portrait {
     transition-delay: var(--lineup-shift-delay);
   }
-  .member-trigger {
-    --member-copy-inset: clamp(.7rem, 1.45vw, 1.4rem);
-    --member-signature-width: min(10rem, var(--lineup-side-width) - .5rem);
-    --member-signature-height: clamp(1.75rem, 3vw, 2.75rem);
-    --member-signature-gap: .25rem;
-  }
-  .member-signature {
-    position: absolute;
-    top: calc(100% - 4.85rem + var(--member-signature-gap));
-    left: 0;
-    width: auto;
-    height: auto;
-    max-width: var(--member-signature-width);
-    max-height: var(--member-signature-height);
-    margin: 0;
-    /* Center the artwork itself at rest so it slides as one image. */
-    transform: translateX(calc(var(--member-target-width) / 2 - 50%));
-    transition-property: top, transform;
-    transition-duration: var(--highlight-glide-duration);
-    transition-timing-function: var(--highlight-glide-easing);
-    transition-delay: var(--lineup-shift-delay);
-  }
-  .member.is-highlighted .member-signature,
-  .team-roster:not(.has-sliding-background) .member:has(.member-trigger:is(:hover, :focus-visible)) .member-signature {
-    top: calc(var(--member-copy-inset) + var(--member-name-height, 1.2em) + var(--member-signature-gap));
-    transform: translateX(var(--member-copy-inset));
-  }
+  .member-trigger { --member-copy-inset: clamp(.7rem, 1.45vw, 1.4rem); }
   .member-preview {
     --member-copy-visible: var(--member-highlight);
     inset: var(--member-copy-inset) .65rem auto var(--member-copy-inset);
@@ -805,7 +774,6 @@ nav:has(> a:is(:hover, :focus-visible)) > .nav-indicator,
     transition-delay: calc(var(--member-copy-exit) * (1 - var(--member-copy-visible)));
   }
   .member-name {
-    margin-bottom: calc(var(--member-signature-height) + var(--member-signature-gap));
     font-size: clamp(1.125rem, 2.35vw, 2.6rem);
     line-height: 1.05;
   }
@@ -817,7 +785,7 @@ nav:has(> a:is(:hover, :focus-visible)) > .nav-indicator,
     --portrait-target-size: calc(var(--portrait-base-size) * (1 + .06 * var(--member-highlight)));
     position: absolute;
     left: calc((var(--member-target-width) - var(--portrait-target-size)) * (.5 + .5 * var(--member-highlight)) - .35rem * var(--member-highlight));
-    bottom: calc(4.85rem - 4.35rem * var(--member-highlight));
+    bottom: calc(2.55rem - 2.05rem * var(--member-highlight));
     width: var(--portrait-target-size);
     transform: none;
     transition-property: left, bottom, width;
